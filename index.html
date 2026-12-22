@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(
+            ellipse 620px 540px at center,
+            #763de0a6,
+            transparent 100%
+        ),
+        #0d0e16;
+    color: #fafaff;
+    font: 15px system-ui;
+    padding: 20px;
+}
+
+main {
+    width: min(506px, 100%);
+    border: 1px solid #323240;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #171820;
+    box-shadow: 0 25px 90px #0005;
+}
+
+section {
+    padding: 48px 60px;
+    min-width: 0;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin: 0 0 8px;
+}
+
+p {
+    color: #b6b6c8;
+    margin: 0 0 26px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+}
+
+input,
+button {
+    font: inherit;
+    color: inherit;
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid #393a49;
+    background: #22232e;
+}
+
+input {
+    display: block;
+    padding: 0 14px;
+    background: #101118;
+    margin: 7px 0 17px;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+:focus-visible {
+    outline: 2px solid #ad99ff;
+    outline-offset: 2px;
+}
+
+.primary {
+    background: #baa6ff;
+    color: #19142b;
+    border: none;
+    margin-top: 4px;
+}
+
+#toggle {
+    background: none;
+    border: none;
+    color: #c5b4ff;
+    font-size: 14px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #aeaebe;
+    margin: 9px 0 18px;
+    font-size: 13px;
+}
+
+.divider:before,
+.divider:after {
+    content: "";
+    height: 1px;
+    background: #383946;
+    flex: 1;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+nav button {
+    display: grid;
+    place-items: center;
+    gap: 5px;
+    height: 72px;
+    font-size: 13px;
+    padding: 10px;
+}
+
+nav svg {
+    width: 23px;
+    height: 23px;
+    fill: currentColor;
+}
+
+#msg {
+    color: #ffcca9;
+    font-size: 14px;
+    margin: 16px 0 0;
+    overflow-wrap: anywhere;
+}
+
+#msg:empty {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    section {
+        padding: 28px 22px;
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+</style>
+
+<main>
+    <section>
+        <h1 id="title">С возвращением!</h1>
+        <p id="subtitle">Войди в свой аккаунт</p>
+
+        <div id="login">
+            <form id="form">
+                <label>
+                    Электронная почта
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        autocomplete="email"
+                        placeholder="name@example.com"
+                    >
+                </label>
+
+                <label>
+                    Пароль
+                    <input
+                        type="password"
+                        id="password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Введи пароль"
+                    >
+                </label>
+
+                <button class="primary" id="submitBtn">
+                    Войти
+                </button>
+            </form>
+
+            <button id="toggle">
+                Создать аккаунт
+            </button>
+
+            <div class="divider">
+                или продолжить через
+            </div>
+
+            <nav>
+                <!-- Apple -->
+                <button data-provider="apple">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17 0c0 3-2.1 5.4-5 5.5C12 2.8 14.2.3 17 0M21 8c-4 3-3 8 1 9.4-1.6 4-3.6 6.4-5.5 6.4-1.5 0-2.5-1-4.3-1s-3 1-4.3 1C4 23.8-2 10.5 5.5 6.7 8.3 5.2 10.6 7 12.2 7S17.5 4 21 8"/>
+                    </svg>
+                    Apple
+                </button>
+
+                <!-- GitHub -->
+                <button data-provider="github">
+                    <svg viewBox="0 0 16 16">
+                        <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.6.82-2.16-.08-.2-.35-1.02.08-2.13 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.16 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.18c0 .22.15.47.55.39A8 8 0 0 0 8 0"/>
+                    </svg>
+                    GitHub
+                </button>
+
+                <!-- Google -->
+                <button data-provider="google">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <g fill="none" stroke-width="4.5">
+                            <path stroke="#ea4335" d="M4 8A9 9 0 0 1 18 5.3"/>
+                            <path stroke="#fbbc05" d="M4 8a9 9 0 0 0 0 8"/>
+                            <path stroke="#34a853" d="M4 16a9 9 0 0 0 14 3"/>
+                            <path stroke="#4285f4" d="M17.5 19.4Q21 17 21 12H12"/>
+                        </g>
+                    </svg>
+                    Google
+                </button>
+            </nav>
+        </div>
+
+        <button hidden id="logout">Выйти</button>
+        <p role="status" id="msg"></p>
+    </section>
+</main>
+
+<script type="module">
+
+// Настройки Supabase. Только публичный ключ!
+const SUPABASE_URL = "";
+const PUBLISHABLE_KEY = "";
+
+const $ = id => document.getElementById(id);
+const redirectTo = location.origin + location.pathname;
+
+let auth;
+let register = false;
+
+function render(user) {
+    $('login').hidden = !!user;
+    $('logout').hidden = !user;
+
+    $('title').textContent = user
+        ? 'Ты вошёл'
+        : register
+        ? 'Создать аккаунт'
+        : 'С возвращением!';
+
+    $('subtitle').textContent = user
+        ? (user.email || 'Вход выполнен')
+        : register
+        ? 'Укажи почту и придумай пароль'
+        : 'Войди в свой аккаунт';
+
+    $('toggle').textContent = register
+        ? 'Уже есть аккаунт? Войти'
+        : 'Создать аккаунт';
+
+    $('submitBtn').textContent = register
+        ? 'Зарегистрироваться'
+        : 'Войти';
+
+    $('password').autocomplete = register
+        ? 'new-password'
+        : 'current-password';
+
+    $('password').value = '';
+    $('msg').textContent = '';
+}
+
+// Переключение между входом и регистрацией
+$('toggle').onclick = () => {
+    register = !register;
+    render(null);
+};
+
+// Обработка авторизации
+async function run(action) {
+    if (!auth) {
+        $('msg').textContent =
+            'Для входа подключи Supabase в index.html и открой страницу через веб-сервер.';
+        return;
+    }
+
+    $('msg').textContent = 'Подожди…';
+
+    try {
+        const { data, error } = await action();
+
+        if (error) {
+            $('msg').textContent = error.message;
+        } else {
+            $('msg').textContent = data?.user && !data.session
+                ? 'Проверь почту для подтверждения регистрации.'
+                : '';
+        }
+    } catch {
+        $('msg').textContent =
+            'Не удалось подключиться. Проверь сеть и настройки проекта.';
+    }
+}
+
+// Вход и регистрация по почте
+$('form').onsubmit = e => {
+    e.preventDefault();
+
+    const credentials = {
+        email: $('email').value.trim(),
+        password: $('password').value
+    };
+
+    run(() => register
+        ? auth.signUp({
+            ...credentials,
+            options: {
+                emailRedirectTo: redirectTo
+            }
+        })
+        : auth.signInWithPassword(credentials)
+    );
+};
+
+// Вход через Apple, GitHub и Google
+document.querySelectorAll('[data-provider]').forEach(b => {
+    b.onclick = () => run(() =>
+        auth.signInWithOAuth({
+            provider: b.dataset.provider,
+            options: {
+                redirectTo
+            }
+        })
+    );
+});
+
+// Выход из аккаунта
+$('logout').onclick = () => run(() => auth.signOut());
+
+// Подключение Supabase
+if (
+    SUPABASE_URL &&
+    PUBLISHABLE_KEY &&
+    location.protocol !== 'file:'
+) {
+    try {
+        const { createClient } = await import(
+            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+        );
+
+        auth = createClient(
+            SUPABASE_URL,
+            PUBLISHABLE_KEY,
+            {
+                auth: {
+                    flowType: 'pkce'
+                }
+            }
+        ).auth;
+
+        auth.onAuthStateChange((event, session) => {
+            if (
+                ['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT']
+                    .includes(event)
+            ) {
+                render(session?.user);
+            }
+        });
+
+    } catch {
+        $('msg').textContent =
+            'Не удалось загрузить Supabase. Проверь подключение и настройки.';
+    }
+}
+
+</script>
+</html>
